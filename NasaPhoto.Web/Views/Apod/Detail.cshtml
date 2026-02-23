@@ -1,0 +1,115 @@
+﻿@model NasaPhoto.Domain.Apod
+
+@{
+    ViewData["Title"] = "APOD Detail";
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    }
+
+    .detail-container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .detail-card {
+        border-radius: 20px;
+        overflow: hidden;
+        border: none;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        background: #ffffff;
+    }
+
+    .detail-image {
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+    }
+
+    .detail-image:hover {
+        transform: scale(1.02);
+    }
+
+    .back-btn {
+        border-radius: 12px;
+        padding: 6px 18px;
+    }
+
+    .title-text {
+        font-weight: 700;
+    }
+
+    .date-text {
+        color: #6c757d;
+    }
+</style>
+
+<div class="container mt-5 detail-container">
+
+    <a href="/Apod" class="btn btn-light back-btn mb-4">
+        ⬅ Back to Search
+    </a>
+
+    <div class="card detail-card">
+
+        @if (Model.Media_Type == "image")
+        {
+            <img src="@Model.Url"
+                 class="detail-image"
+                 style="cursor:pointer"
+                 data-bs-toggle="modal"
+                 data-bs-target="#imageModal" />
+            <div class="modal fade" id="imageModal" tabindex="-1">
+                <div class="modal-dialog modal-fullscreen">
+                    <div class="modal-content bg-dark">
+
+                        <div class="modal-header border-0">
+                            <h5 class="modal-title text-white">
+                                @Model.Title
+                            </h5>
+                            <button type="button"
+                                    class="btn-close btn-close-white"
+                                    data-bs-dismiss="modal">
+                            </button>
+                        </div>
+
+                        <div class="modal-body text-center">
+                            <img src="@(string.IsNullOrEmpty(Model.HdUrl) ? Model.Url : Model.HdUrl)"
+                                 class="img-fluid"
+                                 style="max-height:90vh;" />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="card-body p-4">
+
+            <h2 class="title-text mb-2">@Model.Title</h2>
+
+            <p class="date-text mb-3">
+                📅 @Model.Date.ToLongDateString()
+            </p>
+
+            @if (!string.IsNullOrEmpty(Model.Copyright))
+            {
+                <p class="mb-3">
+                    © @Model.Copyright
+                </p>
+            }
+
+            <hr />
+
+            <p class="mt-3" style="line-height: 1.8;">
+                @Model.Explanation
+            </p>
+
+        </div>
+    </div>
+
+</div>
