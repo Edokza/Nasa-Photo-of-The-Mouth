@@ -48,6 +48,15 @@ Open:
     http://localhost:8080
 
 ------------------------------------------------------------------------
+## Or run from published folder:
+
+1. Download the release package
+2. Extract the zip file
+3. Open the folder
+4. Double-click `NasaPhoto.Web.exe`
+5. Open in browser: http://localhost:5000
+
+------------------------------------------------------------------------
 
 ## 🧪 Run Unit Tests
 
